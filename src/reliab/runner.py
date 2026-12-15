@@ -1,4 +1,6 @@
-from dataclasses import dataclass
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 from reliab.dataset import EvalItem
 from reliab.llm import ask_model
@@ -25,3 +27,9 @@ def run_eval(items: list[EvalItem], model: str) -> list[RunResult]:
             )
         )
     return results
+
+def save_results(results: list[RunResult], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for r in results:
+            f.write(json.dumps(asdict(r), ensure_ascii=False) + "\n")
