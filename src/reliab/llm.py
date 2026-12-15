@@ -1,5 +1,4 @@
 import os
-from urllib import response
 
 import httpx
 from dotenv import load_dotenv
