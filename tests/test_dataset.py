@@ -37,3 +37,10 @@ def test_load_items_rejects_empty_answer(tmp_path: Path) -> None:
 def test_load_items_last_item_has_id_ten() -> None:
     items = load_items(DATA_PATH)
     assert items[-1].item_id == 10
+
+def test_load_results_returns_ten_items() -> None:
+    results_path = Path(__file__).parent.parent / "data" / "runs" / "run_001.jsonl"
+    from reliab.runner import load_results
+    results = load_results(results_path)
+    assert len(results) == 10
+    assert results[0].item_id == 1

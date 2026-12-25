@@ -33,3 +33,10 @@ def save_results(results: list[RunResult], path: Path) -> None:
     with open(path, "w", encoding="utf-8") as f:
         for r in results:
             f.write(json.dumps(asdict(r), ensure_ascii=False) + "\n")
+
+def load_results(path: Path) -> list[RunResult]:
+    results: list[RunResult] = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            results.append(RunResult(**json.loads(line)))
+    return results
