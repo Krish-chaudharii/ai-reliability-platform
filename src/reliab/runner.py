@@ -1,10 +1,12 @@
 import json
+import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from reliab.cache import ResponseCache, cached_ask, make_key
 from reliab.dataset import EvalItem
 from reliab.llm import ask_model
-from reliab.cache import ResponseCache, cached_ask
 
 @dataclass(frozen=True)
 class RunResult:
@@ -13,18 +15,34 @@ class RunResult:
     reference: str
     answer: str
     model: str
+    context: str = ""
+    answerable: bool = True
+    prompt: str = ""
 
 def run_eval(
-    items: list[EvalItem], model: str, cache: ResponseCache | None = None
+    items: list[EvalItem],
+    model: str,
+    cache: ResponseCache | None = None,
+    *,
+    prompt_fn: Callable[[EvalItem], str] | None = None,
+    min_interval: float = 0.0,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> list[RunResult]:
     results: list[RunResult] = []
     for item in items:
+        prompt = item.question if prompt_fn is None else prompt_fn(item)
+        cached = (
+            cache is not None
+            and cache.get(make_key(model, prompt, item.item_id)) is not None
+        )
         if cache is None:
-            answer = ask_model(item.question, model=model)
+            answer = ask_model(prompt, model=model)
         else:
             answer = cached_ask(
-                item.question, model=model, cache=cache, sample_id=item.item_id
+                prompt, model=model, cache=cache, sample_id=item.item_id
             )
+        if min_interval > 0 and cache is not None and not cached:
+            sleep(min_interval)
         results.append(
             RunResult(
                 item_id=item.item_id,
@@ -32,6 +50,9 @@ def run_eval(
                 reference=item.reference,
                 answer=answer.strip(),
                 model=model,
+                context=item.context,
+                answerable=item.answerable,
+                prompt=prompt,
             )
         )
     return results
@@ -48,5 +69,9 @@ def load_results(path: Path) -> list[RunResult]:
     results: list[RunResult] = []
     with open(path, encoding="utf-8") as f:
         for line in f:
-            results.append(RunResult(**json.loads(line)))
+            data = json.loads(line)
+            data.setdefault("context", "")
+            data.setdefault("answerable", True)
+            data.setdefault("prompt", "")
+            results.append(RunResult(**data))
     return results
