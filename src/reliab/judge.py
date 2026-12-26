@@ -1,5 +1,6 @@
 from reliab.labels import VALID_LABELS
 from reliab.llm import ask_model
+from reliab.cache import ResponseCache, cached_ask
 
 JUDGE_PROMPT = """You are grading an answer to a question.
 
@@ -23,8 +24,13 @@ def judge_answer(
     reference: str,
     answer: str,
     model: str = "gemini-3.1-flash-lite",
+    cache: ResponseCache | None = None,
 ) -> str:
     prompt = JUDGE_PROMPT.format(
         question=question, reference=reference, answer=answer
     )
-    return parse_judge_reply(ask_model(prompt, model=model))
+    if cache is None:
+        reply = ask_model(prompt, model=model)
+    else:
+        reply = cached_ask(prompt, model=model, cache=cache)
+    return parse_judge_reply(reply)

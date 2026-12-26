@@ -17,6 +17,7 @@ build/
 # Data
 data/raw/
 data/processed/
+data/cache/
 
 # Testing
 .pytest_cache/

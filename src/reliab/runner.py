@@ -4,6 +4,7 @@ from pathlib import Path
 
 from reliab.dataset import EvalItem
 from reliab.llm import ask_model
+from reliab.cache import ResponseCache, cached_ask
 
 @dataclass(frozen=True)
 class RunResult:
@@ -13,10 +14,17 @@ class RunResult:
     answer: str
     model: str
 
-def run_eval(items: list[EvalItem], model: str) -> list[RunResult]:
+def run_eval(
+    items: list[EvalItem], model: str, cache: ResponseCache | None = None
+) -> list[RunResult]:
     results: list[RunResult] = []
     for item in items:
-        answer = ask_model(item.question, model= model)
+        if cache is None:
+            answer = ask_model(item.question, model=model)
+        else:
+            answer = cached_ask(
+                item.question, model=model, cache=cache, sample_id=item.item_id
+            )
         results.append(
             RunResult(
                 item_id=item.item_id,
