@@ -1,37 +1,33 @@
 # Project State
 
 ## Scope (decided)
-Evaluation reliability layer for LLM apps: judge-vs-human agreement,
-bias probes, confidence intervals, and regression testing with
-statistical significance. Test subject: a small RAG QA app.
+Evaluation reliability layer for LLM apps: judge-vs-human agreement, bias probes, confidence intervals, and regression testing.
 
 ## Environment
-Windows, Python 3.12.10, venv in .venv, pytest installed.
-Working folder: C:\Users\hp954\ai-reliability-platform (cloned from GitHub).
-API key lives in .env (never committed). Budget: Rs 0 (free tiers only).
-LLM: Gemini API free tier, model gemini-3.1-flash-lite.
+Windows, Python 3.12, venv in .venv. Gemini API free tier, model gemini-3.1-flash-lite.
 
 ## Current milestone
-M1: data model and runner.
+M1: evaluation data, model calls, runner, and initial scoring and agreement metrics.
 
 ## Done
-- Repo, structure, pyproject.toml, dev dependencies.
-- data/eval/qa_v0.csv: 10 starter questions (needs 100+ later).
-- src/reliab/dataset.py: EvalItem, load_items() with validation.
-- tests/test_dataset.py: 6 tests passing.
-- src/reliab/llm.py: ask_model() calls Gemini over HTTP.
-- src/reliab/runner.py: RunResult, run_eval(), save_results() (JSONL).
-- First run saved to data/runs/run_001.jsonl (not tracked in Git).
+- Dataset loader.
+- Gemini call with retries.
+- Evaluation runner with JSONL save that refuses to overwrite an existing run.
+- Labels loader.
+- Baseline text-match scorer and LLM judge.
+- Agreement and Cohen's kappa metrics.
+- 20 passing tests.
+- First run: data/runs/run_001.jsonl and its hand labels, data/labels/run_001_labels.csv, are tracked in Git on purpose because the labels refer to those exact answers. Never regenerate run_001.
 
 ## Next
-Hand-label the 10 answers in run_001 (correct / partly / incorrect).
-Then: score answers automatically and compare with the labels.
+Update docs, add robustness to the API call, add caching of LLM calls, then build a bigger, cleaner dataset with 100+ items.
 
 ## Known issues
-- Dataset Q3, Q4, Q8, Q10 are vague or open-ended (to be tagged by type).
-- Some references may be wrong or outdated (e.g. Q6 metro lines).
-- No caching yet: a failed run loses all answers.
-- Run files in data/runs/ are untracked; decide later.
+- Dataset questions 3, 4, 8, and 10 are vague or open-ended.
+- Some references may be out of date.
+- Metrics do not check list lengths.
+- Comparison scripts assume complete IDs.
+- Results so far on 10 items: text matcher kappa -0.05; LLM judge kappa 0.00. LLM judge agreement is 0.70 only because 7 of 10 labels are "correct"; the judge missed all 3 partly_correct answers. Ten items is too few to conclude anything.
 
 ## Lessons
 - Check git status before git add; add files by name.
