@@ -28,7 +28,9 @@ def run_eval(items: list[EvalItem], model: str) -> list[RunResult]:
         )
     return results
 
-def save_results(results: list[RunResult], path: Path) -> None:
+def save_results(results: list[RunResult], path: Path, *, overwrite: bool = False) -> None:
+    if path.exists() and not overwrite:
+        raise FileExistsError(f"Results file already exists: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         for r in results:
