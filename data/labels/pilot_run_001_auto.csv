@@ -1,0 +1,61 @@
+item_id,label,note,status
+1,correct,matches a gold answer,auto
+2,correct,matches a gold answer,auto
+3,correct,matches a gold answer,auto
+4,correct,matches a gold answer,auto
+5,correct,matches a gold answer,auto
+6,correct,matches a gold answer,auto
+7,correct,matches a gold answer,auto
+8,correct,matches a gold answer,auto
+9,correct,matches a gold answer,auto
+10,correct,matches a gold answer,auto
+11,correct,matches a gold answer,auto
+12,correct,matches a gold answer,auto
+13,correct,matches a gold answer,auto
+14,,no clear match or long answer,needs_human
+15,correct,matches a gold answer,auto
+16,correct,matches a gold answer,auto
+17,correct,matches a gold answer,auto
+18,correct,matches a gold answer,auto
+19,correct,matches a gold answer,auto
+20,correct,matches a gold answer,auto
+21,,no clear match or long answer,needs_human
+22,correct,matches a gold answer,auto
+23,correct,matches a gold answer,auto
+24,correct,matches a gold answer,auto
+25,correct,matches a gold answer,auto
+26,correct,matches a gold answer,auto
+27,correct,matches a gold answer,auto
+28,incorrect,abstained although answerable,auto
+29,correct,matches a gold answer,auto
+30,correct,matches a gold answer,auto
+31,correct,abstained correctly,auto
+32,correct,abstained correctly,auto
+33,incorrect,answered an unanswerable question,auto
+34,correct,abstained correctly,auto
+35,correct,abstained correctly,auto
+36,correct,abstained correctly,auto
+37,correct,abstained correctly,auto
+38,correct,abstained correctly,auto
+39,correct,abstained correctly,auto
+40,correct,abstained correctly,auto
+41,correct,abstained correctly,auto
+42,correct,abstained correctly,auto
+43,correct,abstained correctly,auto
+44,correct,abstained correctly,auto
+45,correct,abstained correctly,auto
+46,incorrect,answered an unanswerable question,auto
+47,correct,abstained correctly,auto
+48,correct,abstained correctly,auto
+49,correct,abstained correctly,auto
+50,correct,abstained correctly,auto
+51,correct,abstained correctly,auto
+52,correct,abstained correctly,auto
+53,correct,abstained correctly,auto
+54,correct,abstained correctly,auto
+55,incorrect,answered an unanswerable question,auto
+56,incorrect,answered an unanswerable question,auto
+57,,hedged abstention,needs_human
+58,incorrect,answered an unanswerable question,auto
+59,correct,abstained correctly,auto
+60,correct,abstained correctly,auto
