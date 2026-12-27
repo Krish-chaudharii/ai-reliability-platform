@@ -17,7 +17,7 @@ from reliab.stability import compare_label_sets
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--rep-tag", required=True)
-    parser.add_argument("--other-tag", required=True)
+    parser.add_argument("--other-tag")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
@@ -27,10 +27,13 @@ if __name__ == "__main__":
 
     def read_judge(path: Path) -> dict[int, dict[str, str | int]]:
         rows: dict[int, dict[str, str | int]] = {}
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                row = json.loads(line)
-                rows[int(row["item_id"])] = row
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    row = json.loads(line)
+                    rows[int(row["item_id"])] = row
+        except FileNotFoundError as exc:
+            raise ValueError(f"Judge file not found: {path}") from exc
         if set(rows) != set(final):
             raise ValueError(f"Judge file {path} has missing or extra item IDs")
         return rows
@@ -39,12 +42,18 @@ if __name__ == "__main__":
         raise ValueError("Final labels and pilot run have different item IDs")
     original = read_judge(root / "data/runs/pilot_judge_001_blind.jsonl")
     repeat = read_judge(root / f"data/runs/pilot_judge_001_blind_{args.rep_tag}.jsonl")
-    other = read_judge(root / f"data/runs/pilot_judge_001_blind_{args.other_tag}.jsonl")
+    other = (
+        read_judge(root / f"data/runs/pilot_judge_001_blind_{args.other_tag}.jsonl")
+        if args.other_tag is not None else None
+    )
     ids = sorted(final)
     final_by_id = {item_id: final[item_id].label for item_id in ids}
     original_by_id = {item_id: str(original[item_id]["label"]) for item_id in ids}
     repeat_by_id = {item_id: str(repeat[item_id]["label"]) for item_id in ids}
-    other_by_id = {item_id: str(other[item_id]["label"]) for item_id in ids}
+    other_by_id = (
+        {item_id: str(other[item_id]["label"]) for item_id in ids}
+        if other is not None else None
+    )
 
     def report_pair(name: str, left: dict[int, str], right: dict[int, str]) -> None:
         left_labels = [left[item_id] for item_id in ids]
@@ -73,16 +82,17 @@ if __name__ == "__main__":
     print(f"Final-label majority baseline agreement: "
           f"{majority_baseline_agreement([final_by_id[item_id] for item_id in ids]):.3f}")
 
-    other_model = str(other[ids[0]]["judge_model"])
-    print(f"OTHER MODEL: {other_model}; parse_error labels={list(other_by_id.values()).count('parse_error')}")
-    report_pair("other vs final", final_by_id, other_by_id)
-    print(f"Confusion counts (final, other): "
-          f"{confusion_counts([final_by_id[item_id] for item_id in ids], [other_by_id[item_id] for item_id in ids])}")
-    report_pair("other vs original blind", original_by_id, other_by_id)
-    print("Items differing from original blind:")
-    for item_id in ids:
-        if other_by_id[item_id] != original_by_id[item_id]:
-            print(f"item_id={item_id}: original={original_by_id[item_id]}, other={other_by_id[item_id]}")
+    if other is not None and other_by_id is not None:
+        other_model = str(other[ids[0]]["judge_model"])
+        print(f"OTHER MODEL: {other_model}; parse_error labels={list(other_by_id.values()).count('parse_error')}")
+        report_pair("other vs final", final_by_id, other_by_id)
+        print(f"Confusion counts (final, other): "
+              f"{confusion_counts([final_by_id[item_id] for item_id in ids], [other_by_id[item_id] for item_id in ids])}")
+        report_pair("other vs original blind", original_by_id, other_by_id)
+        print("Items differing from original blind:")
+        for item_id in ids:
+            if other_by_id[item_id] != original_by_id[item_id]:
+                print(f"item_id={item_id}: original={original_by_id[item_id]}, other={other_by_id[item_id]}")
 
     subsets = {
         "source human": [item_id for item_id in ids if final[item_id].source == "human"],
@@ -93,11 +103,17 @@ if __name__ == "__main__":
     for name, subset_ids in subsets.items():
         final_subset = [final_by_id[item_id] for item_id in subset_ids]
         repeat_subset = [repeat_by_id[item_id] for item_id in subset_ids]
-        other_subset = [other_by_id[item_id] for item_id in subset_ids]
         suffix = " (n too small to conclude)" if len(subset_ids) < 20 else ""
         repeat_agreement = agreement(
             [original_by_id[item_id] for item_id in subset_ids], repeat_subset
         )
-        other_agreement = agreement(final_subset, other_subset)
-        print(f"{name} (n={len(subset_ids)}): repeatability agreement={repeat_agreement:.3f}; "
-              f"other vs final agreement={other_agreement:.3f}{suffix}")
+        if other_by_id is None:
+            print(f"{name} (n={len(subset_ids)}): repeatability agreement={repeat_agreement:.3f}{suffix}")
+        else:
+            other_subset = [other_by_id[item_id] for item_id in subset_ids]
+            other_agreement = agreement(final_subset, other_subset)
+            print(f"{name} (n={len(subset_ids)}): repeatability agreement={repeat_agreement:.3f}; "
+                  f"other vs final agreement={other_agreement:.3f}{suffix}")
+
+    if other is None:
+        print("OTHER MODEL: not run")

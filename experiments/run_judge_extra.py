@@ -1,11 +1,13 @@
 import argparse
 import csv
+import functools
 import json
 import time
 from pathlib import Path
 
 from reliab.cache import ResponseCache, make_key
 from reliab.judge import build_passage_judge_prompt, judge_passage
+from reliab.llm import ask_model
 from reliab.runner import load_results
 
 
@@ -13,6 +15,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--sample-id", type=int, default=0)
+    parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--tag", required=True)
     parser.add_argument("--variant", choices=("blind", "reference"), default="blind")
     args = parser.parse_args()
@@ -35,7 +38,8 @@ if __name__ == "__main__":
         prompt = build_passage_judge_prompt(result.question, result.context, result.answer, accepted)
         was_cached = cache.get(make_key(args.model, prompt, args.sample_id)) is not None
         label, raw_reply = judge_passage(
-            result, accepted, args.model, cache=cache, sample_id=args.sample_id
+            result, accepted, args.model, cache=cache, sample_id=args.sample_id,
+            ask=functools.partial(ask_model, retries=args.retries),
         )
         rows.append({
             "item_id": result.item_id,
