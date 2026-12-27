@@ -43,6 +43,23 @@ def test_run_eval_stores_prompt_and_passage_metadata(monkeypatch):
     assert results[0].answerable is False
 
 
+def test_run_eval_sample_id_controls_cache_key(tmp_path):
+    item = EvalItem(23, "Question?", "Reference")
+    cache = ResponseCache(tmp_path / "cache.sqlite")
+    ask_calls = []
+
+    def fake_ask(prompt, model):
+        ask_calls.append((prompt, model))
+        return "Answer"
+
+    run_eval([item], "model", cache, ask=fake_ask)
+    run_eval([item], "model", cache, ask=fake_ask)
+    assert len(ask_calls) == 1
+
+    run_eval([item], "model", cache, sample_id=1, ask=fake_ask)
+    assert len(ask_calls) == 2
+
+
 def test_run_eval_sleeps_only_for_uncached_calls(tmp_path, monkeypatch):
     item = EvalItem(1, "Question?", "Reference")
     cache = ResponseCache(tmp_path / "cache.sqlite")

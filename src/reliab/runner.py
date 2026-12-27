@@ -27,20 +27,28 @@ def run_eval(
     prompt_fn: Callable[[EvalItem], str] | None = None,
     min_interval: float = 0.0,
     sleep: Callable[[float], None] = time.sleep,
+    sample_id: int = 0,
+    ask: Callable[..., str] | None = None,
 ) -> list[RunResult]:
     results: list[RunResult] = []
     for item in items:
         prompt = item.question if prompt_fn is None else prompt_fn(item)
+        cache_sample_id = item.item_id if sample_id == 0 else sample_id
         cached = (
             cache is not None
-            and cache.get(make_key(model, prompt, item.item_id)) is not None
+            and cache.get(make_key(model, prompt, cache_sample_id)) is not None
         )
         if cache is None:
-            answer = ask_model(prompt, model=model)
+            answer = (ask or ask_model)(prompt, model=model)
         else:
-            answer = cached_ask(
-                prompt, model=model, cache=cache, sample_id=item.item_id
-            )
+            if ask is None:
+                answer = cached_ask(
+                    prompt, model=model, cache=cache, sample_id=cache_sample_id
+                )
+            else:
+                answer = cached_ask(
+                    prompt, model=model, cache=cache, sample_id=cache_sample_id, ask=ask
+                )
         if min_interval > 0 and cache is not None and not cached:
             sleep(min_interval)
         results.append(
