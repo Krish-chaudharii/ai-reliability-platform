@@ -1,7 +1,7 @@
 import pytest
 from pathlib import Path
 
-from reliab.cache import ResponseCache
+from reliab.cache import ResponseCache, make_key
 from reliab.judge import build_passage_judge_prompt, judge_passage, parse_judge_reply
 from reliab.runner import RunResult
 
@@ -45,3 +45,21 @@ def test_judge_passage_uses_cache(tmp_path: Path) -> None:
     assert judge_passage(RESULT, None, "fake", cache, fake_ask)[0] == "incorrect"
     assert judge_passage(RESULT, None, "fake", cache, fake_ask)[0] == "incorrect"
     assert calls == 1
+
+
+def test_judge_passage_sample_id_controls_cache_key(tmp_path: Path) -> None:
+    cache = ResponseCache(tmp_path / "cache.sqlite")
+    prompt = build_passage_judge_prompt(RESULT.question, RESULT.context, RESULT.answer, None)
+    assert make_key("fake", prompt, 0) == make_key("fake", prompt)
+    calls = 0
+
+    def fake_ask(prompt: str, model: str) -> str:
+        nonlocal calls
+        calls += 1
+        return "correct"
+
+    assert judge_passage(RESULT, None, "fake", cache, fake_ask)[0] == "correct"
+    assert judge_passage(RESULT, None, "fake", cache, fake_ask, sample_id=0)[0] == "correct"
+    assert calls == 1
+    assert judge_passage(RESULT, None, "fake", cache, fake_ask, sample_id=1)[0] == "correct"
+    assert calls == 2

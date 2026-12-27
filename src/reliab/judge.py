@@ -71,6 +71,7 @@ def judge_passage(
     model: str,
     cache: ResponseCache | None = None,
     ask=ask_model,
+    sample_id: int = 0,
 ) -> tuple[str, str]:
     prompt = build_passage_judge_prompt(
         result.question, result.context, result.answer, accepted_answers
@@ -78,7 +79,9 @@ def judge_passage(
     if cache is None:
         reply = ask(prompt, model=model)
     else:
-        reply = cached_ask(prompt, model=model, cache=cache, ask=ask)
+        reply = cached_ask(
+            prompt, model=model, cache=cache, sample_id=sample_id, ask=ask
+        )
     try:
         return parse_judge_reply(reply), reply
     except ValueError:
