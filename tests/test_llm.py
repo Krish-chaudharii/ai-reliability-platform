@@ -21,6 +21,53 @@ class FakeResponse:
         return self._data
 
 
+def test_extract_text_skips_thought_parts():
+    data = {
+        "candidates": [
+            {"content": {"parts": [{"text": "reasoning", "thought": True}, {"text": "answer"}]}}
+        ]
+    }
+
+    assert llm.extract_text(data) == "answer"
+
+
+def test_extract_text_keeps_single_plain_part():
+    data = {"candidates": [{"content": {"parts": [{"text": "answer"}]}}]}
+
+    assert llm.extract_text(data) == "answer"
+
+
+def test_extract_text_raises_when_only_thought_parts():
+    data = {
+        "candidates": [
+            {"content": {"parts": [{"text": "reasoning", "thought": True}]}}
+        ]
+    }
+
+    with pytest.raises(llm.LLMResponseError):
+        llm.extract_text(data)
+
+
+def test_extract_text_keeps_part_with_false_thought():
+    data = {
+        "candidates": [
+            {"content": {"parts": [{"text": "answer", "thought": False}]}}
+        ]
+    }
+
+    assert llm.extract_text(data) == "answer"
+
+
+def test_extract_text_joins_answer_parts_in_order():
+    data = {
+        "candidates": [
+            {"content": {"parts": [{"text": "first "}, {"text": "second"}]}}
+        ]
+    }
+
+    assert llm.extract_text(data) == "first second"
+
+
 @pytest.fixture
 def setup_llm(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "fake-key")

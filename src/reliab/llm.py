@@ -16,20 +16,31 @@ class LLMResponseError(ValueError):
 
 def extract_text(data: dict) -> str:
     try:
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        parts = data["candidates"][0]["content"]["parts"]
     except (KeyError, IndexError, TypeError):
         preview = repr(data)[:300]
         raise LLMResponseError(
-            f"Model response is missing candidates[0].content.parts[0].text; "
+            f"Model response is missing candidates[0].content.parts text; "
             f"response data: {preview}"
         ) from None
-    if not isinstance(text, str) or not text:
+
+    texts = []
+    try:
+        for part in parts:
+            if not isinstance(part, dict) or part.get("thought"):
+                continue
+            text = part.get("text")
+            if isinstance(text, str) and text:
+                texts.append(text)
+    except TypeError:
+        texts = []
+    if not texts:
         preview = repr(data)[:300]
         raise LLMResponseError(
             f"Model response has empty or invalid text at "
-            f"candidates[0].content.parts[0].text; response data: {preview}"
+            f"candidates[0].content.parts[].text; response data: {preview}"
         )
-    return text
+    return "".join(texts)
 
 
 def ask_model(
