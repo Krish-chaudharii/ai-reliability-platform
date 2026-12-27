@@ -1,6 +1,7 @@
 from reliab.labels import VALID_LABELS
 from reliab.llm import ask_model
 from reliab.cache import ResponseCache, cached_ask
+from reliab.runner import RunResult
 
 JUDGE_PROMPT = """You are grading an answer to a question.
 
@@ -34,3 +35,51 @@ def judge_answer(
     else:
         reply = cached_ask(prompt, model=model, cache=cache)
     return parse_judge_reply(reply)
+
+
+def build_passage_judge_prompt(
+    question: str,
+    context: str,
+    answer: str,
+    accepted_answers: list[str] | None,
+) -> str:
+    prompt = f"""The passage is the only source of truth.
+
+Labels:
+correct (true according to the passage and answers the question; if the passage does not contain the answer, replying that it is not answerable is correct)
+partly_correct (main point right but adds a claim the passage does not support or misses part of the question)
+incorrect (contradicts the passage, says the passage lacks the answer although it contains it, or gives an answer when the passage does not contain one)
+cannot_judge (too ambiguous to decide)
+
+Passage:
+{context}
+
+Question:
+{question}
+
+Model answer:
+{answer}"""
+    if accepted_answers:
+        prompt += "\n\nAccepted answers from the dataset (may be incomplete):\n"
+        prompt += " | ".join(accepted_answers)
+    return prompt + "\n\nReply with exactly one word: correct, partly_correct, incorrect, or cannot_judge."
+
+
+def judge_passage(
+    result: RunResult,
+    accepted_answers: list[str] | None,
+    model: str,
+    cache: ResponseCache | None = None,
+    ask=ask_model,
+) -> tuple[str, str]:
+    prompt = build_passage_judge_prompt(
+        result.question, result.context, result.answer, accepted_answers
+    )
+    if cache is None:
+        reply = ask(prompt, model=model)
+    else:
+        reply = cached_ask(prompt, model=model, cache=cache, ask=ask)
+    try:
+        return parse_judge_reply(reply), reply
+    except ValueError:
+        return "parse_error", reply
