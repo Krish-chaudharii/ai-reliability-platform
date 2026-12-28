@@ -152,3 +152,26 @@ overlap checks on the two CSV files.
   90, reference judge 90, then three prompt variants (rerun, no abstain,
   half passage) 270; about 540 in total, to be spread over at least two
   days.  
+
+
+## 11. Extension run and labels (2026-12-28)
+Commands run: `python experiments\run_variant.py --variant base --dataset
+data\eval\squad_pilot_v2_extra.csv --tag ext_base`;
+`python experiments\make_autolabels.py --run-file
+data\runs\pilot_var_ext_base.jsonl --dataset
+data\eval\squad_pilot_v2_extra.csv --prefix ext_001 --audit-per-group 6`;
+`python experiments\merge_labels.py --prefix ext_001 --run-file
+data\runs\pilot_var_ext_base.jsonl`. Tests: 99 passed.
+- Rule labels: 88 items (78 correct, 10 incorrect); 2 needed a human; 12
+  audit items (6 answered-group, 6 unanswerable-group); 14 human labels.
+- Final labels (n = 90): 78 correct, 11 incorrect, 1 partly_correct
+  (76 from rules, 14 from the human).
+- Audit, human vs rules: 9 of 12 overall (exact 95% CI 0.428 to 0.945);
+  answerable group 6 of 6 (0.541 to 1.000); unanswerable group 3 of 6
+  (0.118 to 0.882).
+- Pilot audit was 3 of 6, all on unanswerable-group abstentions. Pooled
+  across both batches, rules vs human on unanswerable-group abstentions:
+  6 of 12 (0.211 to 0.789).
+- Reading: rule labels are reliable on answered items, and unreliable on
+  abstentions where the dataset says "unanswerable"; intervals are wide.
+- Not yet done on the extension: judge runs, prompt variants.
