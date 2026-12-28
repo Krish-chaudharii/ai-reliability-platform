@@ -1,6 +1,6 @@
 import pytest
 
-from reliab.autolabel import abstention_kind, auto_label, merge_labels, pick_audit_ids
+from reliab.autolabel import abstention_kind, auto_label, merge_labels, pick_audit_ids, pick_stratified_audit
 
 
 def test_abstention_kind_exact_hedged_and_none() -> None:
@@ -28,6 +28,23 @@ def test_pick_audit_ids_is_deterministic_and_uses_given_ids() -> None:
     assert pick_audit_ids(ids, 3, 11) == pick_audit_ids(ids, 3, 11)
     assert len(pick_audit_ids(ids, 10, 11)) == len(ids)
     assert set(pick_audit_ids(ids, 3, 11)) <= set(ids)
+
+
+def test_pick_stratified_audit_is_deterministic_and_bounded_by_group() -> None:
+    groups = {"z": [1, 2, 3, 4], "a": [5, 6, 7]}
+    selected = pick_stratified_audit(groups, 2, 11)
+    assert selected == pick_stratified_audit(groups, 2, 11)
+    assert selected == sorted(selected)
+    assert len(set(selected) & set(groups["a"])) <= 2
+    assert len(set(selected) & set(groups["z"])) <= 2
+    assert set(selected) <= set(groups["a"] + groups["z"])
+
+
+def test_pick_stratified_audit_includes_small_group() -> None:
+    groups = {"small": [8, 3], "large": [1, 2, 4, 5]}
+    selected = pick_stratified_audit(groups, 3, 11)
+    assert {8, 3} <= set(selected)
+    assert len(set(selected) & set(groups["large"])) <= 3
 
 
 def test_merge_labels_human_wins_and_counts_audit_agreement() -> None:

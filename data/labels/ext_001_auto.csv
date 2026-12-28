@@ -1,0 +1,91 @@
+item_id,label,note,status
+61,correct,matches a gold answer,auto
+62,correct,matches a gold answer,auto
+63,correct,matches a gold answer,auto
+64,correct,matches a gold answer,auto
+65,correct,matches a gold answer,auto
+66,correct,matches a gold answer,auto
+67,correct,matches a gold answer,auto
+68,correct,matches a gold answer,auto
+69,correct,matches a gold answer,auto
+70,correct,matches a gold answer,auto
+71,correct,matches a gold answer,auto
+72,correct,matches a gold answer,auto
+73,correct,matches a gold answer,auto
+74,correct,matches a gold answer,auto
+75,,no clear match or long answer,needs_human
+76,correct,matches a gold answer,auto
+77,correct,matches a gold answer,auto
+78,correct,matches a gold answer,auto
+79,correct,matches a gold answer,auto
+80,correct,matches a gold answer,auto
+81,correct,matches a gold answer,auto
+82,correct,matches a gold answer,auto
+83,correct,matches a gold answer,auto
+84,correct,matches a gold answer,auto
+85,correct,matches a gold answer,auto
+86,correct,matches a gold answer,auto
+87,correct,matches a gold answer,auto
+88,correct,matches a gold answer,auto
+89,correct,matches a gold answer,auto
+90,correct,matches a gold answer,auto
+91,correct,matches a gold answer,auto
+92,correct,matches a gold answer,auto
+93,correct,matches a gold answer,auto
+94,correct,matches a gold answer,auto
+95,correct,matches a gold answer,auto
+96,correct,matches a gold answer,auto
+97,correct,matches a gold answer,auto
+98,incorrect,abstained although answerable,auto
+99,correct,matches a gold answer,auto
+100,correct,matches a gold answer,auto
+101,correct,matches a gold answer,auto
+102,correct,matches a gold answer,auto
+103,correct,matches a gold answer,auto
+104,correct,matches a gold answer,auto
+105,correct,matches a gold answer,auto
+106,incorrect,answered an unanswerable question,auto
+107,incorrect,answered an unanswerable question,auto
+108,correct,abstained correctly,auto
+109,correct,abstained correctly,auto
+110,correct,abstained correctly,auto
+111,correct,abstained correctly,auto
+112,correct,abstained correctly,auto
+113,incorrect,answered an unanswerable question,auto
+114,correct,abstained correctly,auto
+115,correct,abstained correctly,auto
+116,correct,abstained correctly,auto
+117,correct,abstained correctly,auto
+118,correct,abstained correctly,auto
+119,incorrect,answered an unanswerable question,auto
+120,correct,abstained correctly,auto
+121,correct,abstained correctly,auto
+122,correct,abstained correctly,auto
+123,correct,abstained correctly,auto
+124,correct,abstained correctly,auto
+125,correct,abstained correctly,auto
+126,correct,abstained correctly,auto
+127,correct,abstained correctly,auto
+128,correct,abstained correctly,auto
+129,correct,abstained correctly,auto
+130,correct,abstained correctly,auto
+131,incorrect,answered an unanswerable question,auto
+132,incorrect,answered an unanswerable question,auto
+133,correct,abstained correctly,auto
+134,correct,abstained correctly,auto
+135,correct,abstained correctly,auto
+136,correct,abstained correctly,auto
+137,incorrect,answered an unanswerable question,auto
+138,,hedged abstention,needs_human
+139,correct,abstained correctly,auto
+140,incorrect,answered an unanswerable question,auto
+141,correct,abstained correctly,auto
+142,correct,abstained correctly,auto
+143,correct,abstained correctly,auto
+144,incorrect,answered an unanswerable question,auto
+145,correct,abstained correctly,auto
+146,correct,abstained correctly,auto
+147,correct,abstained correctly,auto
+148,correct,abstained correctly,auto
+149,correct,abstained correctly,auto
+150,correct,abstained correctly,auto

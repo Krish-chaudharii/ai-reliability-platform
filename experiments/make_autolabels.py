@@ -1,16 +1,24 @@
+import argparse
 import csv
 from pathlib import Path
 
-from reliab.autolabel import auto_label, pick_audit_ids
+from reliab.autolabel import auto_label, pick_audit_ids, pick_stratified_audit
 from reliab.review import build_review_markdown, shuffled_order
 from reliab.runner import load_results
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-file", default="data/runs/pilot_run_001.jsonl")
+    parser.add_argument("--dataset", default="data/eval/squad_pilot_v1.csv")
+    parser.add_argument("--prefix", default="pilot_run_001")
+    parser.add_argument("--audit-per-group", type=int, default=0)
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parents[1]
-    results = load_results(root / "data/runs/pilot_run_001.jsonl")
+    results = load_results(root / args.run_file)
     references: dict[int, list[str]] = {}
-    with open(root / "data/eval/squad_pilot_v1.csv", encoding="utf-8-sig", newline="") as f:
+    with open(root / args.dataset, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             alternatives = [value.strip() for value in row["alt_references"].split(" | ") if value.strip()]
             references[int(row["item_id"])] = alternatives or [row["reference"].strip()]
@@ -37,14 +45,24 @@ if __name__ == "__main__":
             correct_count += label == "correct"
             incorrect_count += label == "incorrect"
 
-    audit_ids = set(pick_audit_ids(auto_ids, 6, seed=11))
+    if args.audit_per_group <= 0:
+        audit_ids = set(pick_audit_ids(auto_ids, 6, seed=11))
+    else:
+        groups = {
+            "answerable": [result.item_id for result in results if result.answerable and result.item_id in auto_ids],
+            "unanswerable": [result.item_id for result in results if not result.answerable and result.item_id in auto_ids],
+        }
+        audit_ids = set(pick_stratified_audit(groups, args.audit_per_group, seed=11))
+        for name in sorted(groups):
+            audited = len(audit_ids.intersection(groups[name]))
+            print(f"Audit group {name}: {len(groups[name])} items, {audited} audited")
     by_id = {result.item_id: result for result in results}
     review_candidates.extend(by_id[item_id] for item_id in sorted(audit_ids))
     queue = shuffled_order(review_candidates, seed=7)
 
-    auto_path = root / "data/labels/pilot_run_001_auto.csv"
-    human_path = root / "data/labels/pilot_run_001_human.csv"
-    review_path = root / "data/review/pilot_run_001_human_review.md"
+    auto_path = root / "data/labels" / f"{args.prefix}_auto.csv"
+    human_path = root / "data/labels" / f"{args.prefix}_human.csv"
+    review_path = root / "data/review" / f"{args.prefix}_human_review.md"
     for path in (auto_path, human_path):
         if path.exists():
             raise FileExistsError(f"Refusing to overwrite {path}")
@@ -61,7 +79,7 @@ if __name__ == "__main__":
         writer.writeheader()
         writer.writerows({"item_id": item.item_id, "label": "", "note": ""} for item in queue)
     alternatives_by_id: dict[int, str] = {}
-    with open(root / "data/eval/squad_pilot_v1.csv", encoding="utf-8-sig", newline="") as f:
+    with open(root / args.dataset, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             values = [value.strip() for value in row["alt_references"].split(" | ") if value.strip()]
             alternatives_by_id[int(row["item_id"])] = " | ".join(values or [row["reference"].strip()])

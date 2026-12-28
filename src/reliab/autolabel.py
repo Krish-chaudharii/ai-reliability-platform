@@ -70,6 +70,13 @@ def pick_audit_ids(auto_ids: list[int], n: int, seed: int) -> list[int]:
     return random.Random(seed).sample(ids, min(max(n, 0), len(ids)))
 
 
+def pick_stratified_audit(groups: dict[str, list[int]], n_per_group: int, seed: int) -> list[int]:
+    selected: set[int] = set()
+    for name in sorted(groups):
+        selected.update(pick_audit_ids(groups[name], n_per_group, seed))
+    return sorted(selected)
+
+
 def merge_labels(
     auto_rows: list[dict], human_rows: list[dict]
 ) -> tuple[list[dict], dict]:
