@@ -28,8 +28,30 @@ def read_squad(path: Path) -> list[dict]:
 def sample_pilot(
     path: Path, n_answerable: int, n_unanswerable: int, seed: int
 ) -> list[dict]:
+    return _sample_squad(path, n_answerable, n_unanswerable, seed, set())
+
+
+def sample_extension(
+    path: Path,
+    exclude_contexts: set[str],
+    n_answerable: int,
+    n_unanswerable: int,
+    seed: int,
+) -> list[dict]:
+    return _sample_squad(path, n_answerable, n_unanswerable, seed, exclude_contexts)
+
+
+def _sample_squad(
+    path: Path,
+    n_answerable: int,
+    n_unanswerable: int,
+    seed: int,
+    exclude_contexts: set[str],
+) -> list[dict]:
     paragraphs: dict[tuple[int, int], dict[str, list[dict]]] = {}
     for row in read_squad(path):
+        if row["context"] in exclude_contexts:
+            continue
         paragraph_key = (row["article_index"], row["paragraph_index"])
         group = paragraphs.setdefault(paragraph_key, {"answerable": [], "unanswerable": []})
         kind = "unanswerable" if row["is_impossible"] else "answerable"
@@ -67,6 +89,29 @@ def sample_pilot(
         row["alt_references"] = " | ".join(answers)
         row["answerable"] = not row["is_impossible"]
     return sorted(selected, key=lambda row: row["source_id"])
+
+
+def write_extension_csv(rows: list[dict], path: Path, start_id: int) -> None:
+    fields = [
+        "item_id", "source_id", "title", "question", "context",
+        "reference", "alt_references", "answerable",
+    ]
+    with open(path, "x", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for item_id, row in enumerate(
+            sorted(rows, key=lambda item: item["source_id"]), start=start_id
+        ):
+            writer.writerow({
+                "item_id": item_id,
+                "source_id": row["source_id"],
+                "title": row["title"],
+                "question": row["question"],
+                "context": row["context"],
+                "reference": row["reference"],
+                "alt_references": row["alt_references"],
+                "answerable": "true" if row["answerable"] else "false",
+            })
 
 
 def write_pilot_csv(rows: list[dict], path: Path) -> None:

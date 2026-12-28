@@ -4,7 +4,12 @@ import json
 import pytest
 
 from reliab.dataset import load_passage_items
-from reliab.squad import sample_pilot, write_pilot_csv
+from reliab.squad import (
+    sample_extension,
+    sample_pilot,
+    write_extension_csv,
+    write_pilot_csv,
+)
 
 
 def _write_squad(path):
@@ -144,3 +149,55 @@ def test_load_passage_items_reference_validation(tmp_path):
         })
     with pytest.raises(ValueError, match="line 2"):
         load_passage_items(path)
+
+
+def test_sample_extension_filters_contexts_and_is_deterministic(tmp_path):
+    source = tmp_path / "tiny.json"
+    _write_squad(source)
+    excluded = {"Context 0 has useful facts.", "Context 3 has useful facts."}
+
+    first = sample_extension(source, excluded, 2, 2, 17)
+    second = sample_extension(source, excluded, 2, 2, 17)
+
+    assert first == second
+    assert len(first) == 4
+    assert sum(row["answerable"] for row in first) == 2
+    assert sum(not row["answerable"] for row in first) == 2
+    assert not any(row["context"] in excluded for row in first)
+    keys = [(row["article_index"], row["paragraph_index"]) for row in first]
+    assert len(set(keys)) == len(keys)
+
+
+def test_sample_extension_rejects_too_few_remaining_candidates(tmp_path):
+    source = tmp_path / "tiny.json"
+    _write_squad(source)
+
+    with pytest.raises(ValueError, match="Not enough answerable paragraphs"):
+        sample_extension(source, {"Context 0 has useful facts."}, 3, 2, 17)
+
+
+def test_write_extension_csv_starts_at_id_and_round_trips(tmp_path):
+    source = tmp_path / "tiny.json"
+    output = tmp_path / "extension.csv"
+    _write_squad(source)
+    rows = sample_extension(source, set(), 2, 2, 17)
+
+    write_extension_csv(rows, output, 61)
+    items = load_passage_items(output)
+
+    assert [item.item_id for item in items] == [61, 62, 63, 64]
+    with output.open(encoding="utf-8", newline="") as f:
+        written = list(csv.DictReader(f))
+    assert [row["source_id"] for row in written] == sorted(
+        row["source_id"] for row in rows
+    )
+
+
+def test_write_extension_csv_refuses_existing_path(tmp_path):
+    output = tmp_path / "extension.csv"
+    output.write_text("keep me", encoding="utf-8")
+
+    with pytest.raises(FileExistsError):
+        write_extension_csv([], output, 61)
+
+    assert output.read_text(encoding="utf-8") == "keep me"
