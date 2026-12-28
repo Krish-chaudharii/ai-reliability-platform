@@ -133,3 +133,22 @@ says regression. Same pass/fail rule and data as section 7 (n = 60).
   sample size are still only reported for the pooled test.
 - Known cosmetic bug: the line "WARNING: no strata have n < 20" prints
   even when no stratum is small.
+
+
+## 10. Extension dataset (2026-12-28)
+Commands run: `pytest` (97 passed), `python experiments\make_extension.py`,
+overlap checks on the two CSV files.
+- File: data/eval/squad_pilot_v2_extra.csv; 90 items (45 answerable, 45
+  unanswerable); item ids 61 to 150; seed 43; same SQuAD 2.0 dev file as
+  the pilot.
+- Overlap with the 60-item pilot: 0 shared question ids, 0 shared
+  passages (checked directly on the two files).
+- With the pilot, the combined dataset has 150 items (75 answerable, 75
+  unanswerable).
+- Tests: 93 before this change, 97 after (4 new tests for the extension
+  sampler).
+- No model has been run on these items yet. No labels exist for them yet.
+- Requests planned (about 400 per day cap): base answers 90, blind judge
+  90, reference judge 90, then three prompt variants (rerun, no abstain,
+  half passage) 270; about 540 in total, to be spread over at least two
+  days.  
