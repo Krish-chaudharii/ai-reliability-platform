@@ -18,12 +18,15 @@ if __name__ == "__main__":
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--tag", required=True)
     parser.add_argument("--variant", choices=("blind", "reference"), default="blind")
+    parser.add_argument("--run-file", default="data/runs/pilot_run_001.jsonl")
+    parser.add_argument("--dataset", default="data/eval/squad_pilot_v1.csv")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
-    results = load_results(root / "data/runs/pilot_run_001.jsonl")
+    print(f"Run file: {args.run_file}; dataset: {args.dataset}")
+    results = load_results(root / args.run_file)
     references: dict[int, list[str]] = {}
-    with open(root / "data/eval/squad_pilot_v1.csv", encoding="utf-8-sig", newline="") as f:
+    with open(root / args.dataset, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             alternatives = [value.strip() for value in row["alt_references"].split(" | ") if value.strip()]
             references[int(row["item_id"])] = alternatives or [row["reference"].strip()]

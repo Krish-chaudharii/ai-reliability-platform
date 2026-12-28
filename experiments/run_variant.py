@@ -14,11 +14,13 @@ if __name__ == "__main__":
     parser.add_argument("--variant", choices=PROMPT_VARIANTS, required=True)
     parser.add_argument("--sample-id", type=int, default=0)
     parser.add_argument("--tag", required=True)
+    parser.add_argument("--dataset", default="data/eval/squad_pilot_v1.csv")
     parser.add_argument("--model", default="gemini-3.1-flash-lite")
     parser.add_argument("--retries", type=int, default=8)
     args = parser.parse_args()
 
-    items = load_passage_items(Path("data/eval/squad_pilot_v1.csv"))
+    print(f"Dataset: {args.dataset}")
+    items = load_passage_items(Path(args.dataset))
     cache = ResponseCache(Path("data/cache/llm_cache.sqlite"))
     results = []
     for start in range(0, len(items), 10):
