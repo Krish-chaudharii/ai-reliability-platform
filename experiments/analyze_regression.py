@@ -2,7 +2,7 @@ if __name__ == "__main__":
     import csv
     from pathlib import Path
 
-    from reliab.regression import decide, detection_curve, paired_comparison, pass_vector
+    from reliab.regression import decide, detection_curve, paired_comparison, pass_vector, run_gate_stratified
     from reliab.runner import load_results
 
     root = Path(__file__).resolve().parents[1]
@@ -57,3 +57,13 @@ if __name__ == "__main__":
         print(f"Flips A vs {right_name}:")
         for item_id in flipped:
             print(f"{item_id}: answerable={by_id[item_id].answerable}")
+
+    print("STRATIFIED GATE")
+    for label, left_name, right_name in comparisons:
+        print(label)
+        _, message = run_gate_stratified(
+            root / "data/runs" / names[left_name],
+            root / "data/runs" / names[right_name],
+            accepted,
+        )
+        print(message)

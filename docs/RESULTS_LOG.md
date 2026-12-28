@@ -112,3 +112,24 @@ A vs B2: 17 items (13 answerable, 4 unanswerable).
    checks catch it.
 Numbers from the 10-item set and the 60-item set use different data and
 are not directly comparable.
+
+
+## 9. Stratified regression gate (2026-12-28)
+Commands run: `pytest` (93 passed), `python experiments\analyze_regression.py`
+Method: pooled test at alpha 0.05; answerable and unanswerable tested
+separately at alpha/2 = 0.025 (Bonferroni). Regression flagged if any test
+says regression. Same pass/fail rule and data as section 7 (n = 60).
+| Comparison | Pooled p | Answerable p | Unanswerable p | Flagged |
+|---|---|---|---|---|
+| A vs A2 (same prompt rerun) | 1 | 1 | 1 | none (OK) |
+| A vs B1 (no abstain instruction) | 0.0117 | 1 | 0.0039 | pooled, unanswerable |
+| A vs B2 (half passage) | 0.1435 | 0.0034 | 0.125 | answerable |
+- The half-passage change, missed by the pooled-only gate in section 7,
+  is now flagged through the answerable stratum (36.7-point drop).
+- Strata have n = 30 each, so no small-stratum warning applies.
+- Limits: the gate was designed after seeing the half-passage miss and
+  tested on the same data, so this is not independent validation; one
+  rerun pair is thin evidence for the false-alarm rate; detection rates by
+  sample size are still only reported for the pooled test.
+- Known cosmetic bug: the line "WARNING: no strata have n < 20" prints
+  even when no stratum is small.
