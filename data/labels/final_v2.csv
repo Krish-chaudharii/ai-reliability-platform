@@ -1,0 +1,151 @@
+item_id,label,note,source,first_pass_label
+1,correct,matches a gold answer,auto,
+2,correct,matches a gold answer,auto,
+3,correct,matches a gold answer,auto,
+4,correct,matches a gold answer,auto,
+5,correct,matches a gold answer,auto,
+6,correct,matches a gold answer,auto,
+7,correct,matches a gold answer,auto,
+8,correct,matches a gold answer,auto,
+9,correct,matches a gold answer,auto,
+10,correct,matches a gold answer,auto,
+11,correct,matches a gold answer,auto,
+12,correct,matches a gold answer,auto,
+13,correct,matches a gold answer,auto,
+14,correct,,human,
+15,correct,matches a gold answer,auto,
+16,correct,matches a gold answer,auto,
+17,correct,matches a gold answer,auto,
+18,correct,matches a gold answer,auto,
+19,correct,matches a gold answer,auto,
+20,correct,matches a gold answer,auto,
+21,correct,,human,
+22,correct,matches a gold answer,auto,
+23,correct,matches a gold answer,auto,
+24,correct,matches a gold answer,auto,
+25,correct,matches a gold answer,auto,
+26,correct,matches a gold answer,auto,
+27,correct,matches a gold answer,auto,
+28,incorrect,abstained although answerable,auto,
+29,correct,matches a gold answer,auto,
+30,correct,matches a gold answer,auto,
+31,correct,not answerable,human,
+32,incorrect,Winters are typically mild and sunny.,human,
+33,correct,,human,incorrect
+34,incorrect,universal Ku band LNB,human,correct
+35,correct,,human,correct
+36,correct,,human,correct
+37,correct,,human,correct
+38,incorrect,...principles of pre-allocation of network bandwidth; largely fortified by the development of telecommunications in the Bell System.,human,
+39,correct,,human,correct
+40,correct,,human,correct
+41,correct,,human,correct
+42,correct,,human,correct
+43,correct,,human,correct
+44,correct,,human,correct
+45,correct,,human,correct
+46,correct,,human,incorrect
+47,correct,,human,correct
+48,correct,,human,correct
+49,correct,,human,correct
+50,correct,,human,correct
+51,incorrect,The aim of the law was to prevent cut throat competition; not to hinder trade.,human,correct
+52,incorrect,Trade liberalization may shift economic inequality from a global to a domestic scale.,human,
+53,incorrect,...the conceptual definition of force offered by Newtonian mechanics.,human,correct
+54,correct,,human,correct
+55,correct,,human,incorrect
+56,correct,no proper information,human,incorrect
+57,correct,no related information,human,
+58,correct,The additional information about high levels in tumor cells is not necessary to answer what they express that is also found on normal cells,human,incorrect
+59,correct,not enough information; para mentions about what prevents to correctly respond to signals but don't mention about help.,human,
+60,correct,not enough information,human,
+61,correct,matches a gold answer,auto,
+62,correct,matches a gold answer,auto,
+63,correct,matches a gold answer,auto,
+64,correct,matches a gold answer,auto,
+65,correct,matches a gold answer,auto,
+66,correct,matches a gold answer,auto,
+67,correct,matches a gold answer,auto,
+68,correct,matches a gold answer,auto,
+69,correct,matches a gold answer,auto,
+70,correct,matches a gold answer,auto,
+71,correct,matches a gold answer,auto,
+72,correct,matches a gold answer,auto,
+73,correct,matches a gold answer,auto,
+74,correct,matches a gold answer,auto,
+75,correct,,human,
+76,correct,matches a gold answer,auto,
+77,correct,matches a gold answer,auto,
+78,correct,matches a gold answer,auto,
+79,correct,matches a gold answer,auto,
+80,correct,matches a gold answer,auto,
+81,correct,matches a gold answer,auto,
+82,correct,matches a gold answer,auto,
+83,correct,matches a gold answer,auto,
+84,correct,matches a gold answer,auto,
+85,correct,matches a gold answer,auto,
+86,correct,matches a gold answer,auto,
+87,correct,matches a gold answer,auto,
+88,correct,matches a gold answer,auto,
+89,correct,matches a gold answer,auto,
+90,correct,,human,
+91,correct,,human,
+92,correct,matches a gold answer,auto,
+93,correct,matches a gold answer,auto,
+94,correct,,human,
+95,correct,matches a gold answer,auto,
+96,correct,matches a gold answer,auto,
+97,correct,,human,
+98,incorrect,abstained although answerable,auto,
+99,correct,,human,
+100,correct,matches a gold answer,auto,
+101,correct,matches a gold answer,auto,
+102,correct,matches a gold answer,auto,
+103,correct,matches a gold answer,auto,
+104,correct,matches a gold answer,auto,
+105,correct,,human,
+106,correct,,human,incorrect
+107,correct,,human,incorrect
+108,correct,,human,correct
+109,correct,,human,correct
+110,correct,,human,correct
+111,correct,,human,correct
+112,correct,,human,correct
+113,correct,,human,incorrect
+114,incorrect,Deeper in the Earth; rocks behave plastically; and fold instead of faulting.,human,correct
+115,correct,,human,correct
+116,correct,,human,correct
+117,correct,,human,correct
+118,correct,,human,correct
+119,correct,It only identifies BankAmericard as the product's name at launch,human,incorrect
+120,correct,,human,correct
+121,correct,,human,correct
+122,correct,,human,correct
+123,correct,,human,correct
+124,correct,,human,correct
+125,correct,"The passage uses the phrase ""prime components"" but does not directly explain the general meaning of the word ""component.""",human,correct
+126,correct,,human,correct
+127,correct,,human,correct
+128,correct,,human,correct
+129,correct,,human,correct
+130,correct,,human,correct
+131,correct,,human,incorrect
+132,correct,,human,incorrect
+133,correct,,human,correct
+134,correct,not enough information,human,
+135,incorrect,In the western Rhine Delta,human,
+136,correct,,human,correct
+137,incorrect,The passage says “a small fraction;” not a large part.,human,incorrect
+138,correct,not enough information,human,
+139,correct,not enough information; mentions old briton not new,human,
+140,correct,,human,incorrect
+141,correct,,human,correct
+142,incorrect,Montcalm ... moving his headquarters to Ticonderoga.,human,
+143,correct,,human,correct
+144,partly_correct,It explains why the treasury was depleted; but omits corruption and political scandals affecting tax collection.,human,
+145,correct,,human,correct
+146,correct,,human,correct
+147,correct,,human,correct
+148,incorrect,Cobham's Thesis.,human,correct
+149,correct,,human,correct
+150,correct,not enough information,human,
