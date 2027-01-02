@@ -175,3 +175,27 @@ data\runs\pilot_var_ext_base.jsonl`. Tests: 99 passed.
 - Reading: rule labels are reliable on answered items, and unreliable on
   abstentions where the dataset says "unanswerable"; intervals are wide.
 - Not yet done on the extension: judge runs, prompt variants.
+
+
+## 12. Second-pass human labels (2026-12-28)
+Commands run: `python experiments\make_second_pass.py`, then hand
+labelling of 61 items, then `python experiments\merge_second_pass.py`.
+Tests: 110 passed.
+- Selected: every unanswerable-group item that a human had not labelled:
+  61 items (23 pilot, 38 extension); 48 abstentions, 13 where the model
+  answered. Sheet showed no earlier label.
+- Human vs earlier rule label: 44 of 61 agree (exact 95% CI 0.592 to
+  0.829). Abstained: 43 of 48 (0.773 to 0.965). Answered: 1 of 13 (0.002
+  to 0.360).
+- In 12 of 13 cases where the model answered an item the dataset marks
+  unanswerable, the human judged the answer acceptable; the dataset's
+  unanswerable mark does not reliably mean that no answer is supported.
+- Label file data/labels/final_v2.csv: 150 items; 136 correct, 13
+  incorrect, 1 partly_correct. Earlier files are unchanged.
+- Consistency flag: the earlier hidden audit agreed with rules on
+  abstentions in 6 of 12; this pass 43 of 48 (Fisher exact p about 0.005,
+  unplanned comparison). Possible differences in care between the two
+  labelling sessions; not yet checked by relabelling a sample.
+- Judges have not yet been run on the extension items; the earlier judge
+  results (sections 5 and 6) used pilot_run_001_final.csv and have not
+  been re-analysed with final_v2.csv.
