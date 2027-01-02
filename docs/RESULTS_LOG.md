@@ -177,7 +177,7 @@ data\runs\pilot_var_ext_base.jsonl`. Tests: 99 passed.
 - Not yet done on the extension: judge runs, prompt variants.
 
 
-## 12. Second-pass human labels (2026-12-28)
+## 12. Second-pass human labels (2027-01-02)
 Commands run: `python experiments\make_second_pass.py`, then hand
 labelling of 61 items, then `python experiments\merge_second_pass.py`.
 Tests: 110 passed.
