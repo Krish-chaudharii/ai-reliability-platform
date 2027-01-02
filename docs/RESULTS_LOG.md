@@ -2,6 +2,7 @@
 
 Append-only. Never edit old rows; add new dated entries at the bottom.
 All numbers are from small samples and carry wide uncertainty.
+> Note: in sections 4, 11 and 12 the word "human" means labels that were AI-assisted and human-checked; read section 13 (the correction) first.
 
 ## 1. Project facts
 - Python 3.12.10, pytest 9.2.0. Tests passing: 88.
@@ -199,3 +200,28 @@ Tests: 110 passed.
 - Judges have not yet been run on the extension items; the earlier judge
   results (sections 5 and 6) used pilot_run_001_final.csv and have not
   been re-analysed with final_v2.csv.
+
+
+## 13. Correction: labelling process (2026-12-28)
+Provenance of labels, as reported by the project owner:
+- Delhi/Noida set (10 items, run 001): labelled by the owner alone, with
+  web lookups; no AI assistance.
+- SQuAD pilot, 9 hand-labelled items (first hidden audit): made with
+  ChatGPT's help, cross-checked by the owner.
+- SQuAD extension, 14 hand-labelled items (second hidden audit): made with
+  ChatGPT's help, cross-checked by the owner.
+- Second pass, 61 items (data/labels/unans_second_pass_human.csv): made
+  with ChatGPT's help, with cross-checking where answers contradicted.
+The extent of the cross-checking was not measured.
+Consequences:
+- In data/labels/final_v2.csv and in sections 4, 11 and 12, the value
+  "human" means "AI-assisted, human-checked", not independent human
+  judgement.
+- The audit agreement figures (3 of 6, 9 of 12, 44 of 61, 43 of 48, 1 of
+  13) measure agreement between rule labels and AI-assisted labels.
+- The "consistency flag" in section 12 may reflect this process; not
+  verified.
+- The README text about human labels must be corrected before sharing.
+Planned: the owner independently labels a random sample of 20 of the 150
+items without any AI tool, and the agreement with the AI-assisted labels
+is reported with a confidence interval.
