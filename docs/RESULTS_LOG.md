@@ -202,7 +202,7 @@ Tests: 110 passed.
   been re-analysed with final_v2.csv.
 
 
-## 13. Correction: labelling process (2026-12-28)
+## 13. Correction: labelling process (2027-01-02)
 Provenance of labels, as reported by the project owner:
 - Delhi/Noida set (10 items, run 001): labelled by the owner alone, with
   web lookups; no AI assistance.
