@@ -2,7 +2,7 @@
 
 Append-only. Never edit old rows; add new dated entries at the bottom.
 All numbers are from small samples and carry wide uncertainty.
-> Note: in sections 4, 11 and 12 the word "human" means labels that were AI-assisted and human-checked; read section 13 (the correction) first.
+> Note: where sections 4, 5, 11 and 12 say "human", the labels were AI-assisted and human-checked, not independent human judgement. The Delhi/Noida labels in section 2 were made by the owner alone. Read section 13 first.
 
 ## 1. Project facts
 - Python 3.12.10, pytest 9.2.0. Tests passing: 88.
